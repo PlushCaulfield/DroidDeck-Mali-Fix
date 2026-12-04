@@ -703,9 +703,14 @@ static VkResult alloc_memory(VkDevice device, const VkMemoryAllocateInfo *pAlloc
         VkDeviceSize a = pd->info.import_alignment ? pd->info.import_alignment : 4096;
         ai.allocationSize = (ai.allocationSize + a - 1) & ~(a - 1);
         memfd = vkb_memfd("vkbridge-memory", (size_t)ai.allocationSize);
-        if (memfd < 0) return VK_ERROR_OUT_OF_HOST_MEMORY;
+                if (memfd < 0) {
+            VKB_ERR("cannot create shared memory (%llu bytes): %s", (unsigned long long)ai.allocationSize, strerror(errno));
+            return VK_ERROR_OUT_OF_HOST_MEMORY;
+        }
         ptr = mmap(NULL, (size_t)ai.allocationSize, PROT_READ | PROT_WRITE, MAP_SHARED, memfd, 0);
         if (ptr == MAP_FAILED) {
+            int err = errno;
+            VKB_ERR("cannot map shared memory (%llu bytes): %s", (unsigned long long)ai.allocationSize, strerror(err));
             close(memfd);
             return VK_ERROR_OUT_OF_HOST_MEMORY;
         }
