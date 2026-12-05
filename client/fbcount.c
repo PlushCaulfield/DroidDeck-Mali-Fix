@@ -57,7 +57,7 @@ VKAPI_ATTR VkResult VKAPI_CALL vkb_ep_vkCreateFramebuffer(VkDevice device, const
     }
     pthread_mutex_unlock(&fb_lock);
     if (say)
-        VKB_INFO("vkCreateFramebuffer: %llu calls so far, %llu of them repeat an earlier request",
+        vkb_log_info_always("vkCreateFramebuffer: %llu calls so far, %llu of them repeat an earlier request",
                  (unsigned long long)total, (unsigned long long)repeat);
     return vkb_wire_vkCreateFramebuffer(device, pCreateInfo, pAllocator, pFramebuffer);
 }
