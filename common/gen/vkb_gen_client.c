@@ -6133,6 +6133,9 @@ static VKAPI_ATTR VkResult VKAPI_CALL vkb_ep_vkCreateComputePipelines(VkDevice d
     return vkb_wire_vkCreateComputePipelines(device, pipelineCache, createInfoCount, pCreateInfos, pAllocator, pPipelines);
 }
 extern VkResult vkb_fb_create(VkDevice, const VkFramebufferCreateInfo*, const VkAllocationCallbacks*, VkFramebuffer*);
+extern void vkb_fb_destroy(VkDevice, VkFramebuffer, const VkAllocationCallbacks*);
+extern void vkb_fb_view_gone(VkDevice, VkImageView);
+extern void vkb_fb_rp_gone(VkDevice, VkRenderPass);
 static VKAPI_ATTR VkResult VKAPI_CALL vkb_ep_vkCreateFramebuffer(VkDevice device, const VkFramebufferCreateInfo* pCreateInfo, const VkAllocationCallbacks* pAllocator, VkFramebuffer* pFramebuffer)
 {
     return vkb_fb_create(device, pCreateInfo, pAllocator, pFramebuffer);
@@ -6195,12 +6198,13 @@ static VKAPI_ATTR VkResult VKAPI_CALL vkb_ep_vkCreateTensorViewARM(VkDevice devi
 
 static VKAPI_ATTR void VKAPI_CALL vkb_ep_vkDestroyFramebuffer(VkDevice device, VkFramebuffer framebuffer, const VkAllocationCallbacks* pAllocator)
 {
-    vkb_wire_vkDestroyFramebuffer(device, framebuffer, pAllocator);
+    vkb_fb_destroy(device, framebuffer, pAllocator);
 }
 
 static VKAPI_ATTR void VKAPI_CALL vkb_ep_vkDestroyImageView(VkDevice device, VkImageView imageView, const VkAllocationCallbacks* pAllocator)
 {
     vkb_wire_vkDestroyImageView(device, imageView, pAllocator);
+    vkb_fb_view_gone(device, imageView);
 }
 
 static VKAPI_ATTR void VKAPI_CALL vkb_ep_vkDestroyPipeline(VkDevice device, VkPipeline pipeline, const VkAllocationCallbacks* pAllocator)
@@ -6226,6 +6230,7 @@ static VKAPI_ATTR void VKAPI_CALL vkb_ep_vkDestroyRenderPass(VkDevice device, Vk
 static VKAPI_ATTR void VKAPI_CALL vkb_ep_vkDestroySampler(VkDevice device, VkSampler sampler, const VkAllocationCallbacks* pAllocator)
 {
     vkb_wire_vkDestroySampler(device, sampler, pAllocator);
+    vkb_fb_rp_gone(device, renderPass);
 }
 
 static VKAPI_ATTR void VKAPI_CALL vkb_ep_vkDestroySamplerYcbcrConversion(VkDevice device, VkSamplerYcbcrConversion ycbcrConversion, const VkAllocationCallbacks* pAllocator)
