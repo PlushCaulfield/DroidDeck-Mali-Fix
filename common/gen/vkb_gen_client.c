@@ -6224,13 +6224,15 @@ static VKAPI_ATTR void VKAPI_CALL vkb_ep_vkDestroyPipelineLayout(VkDevice device
 
 static VKAPI_ATTR void VKAPI_CALL vkb_ep_vkDestroyRenderPass(VkDevice device, VkRenderPass renderPass, const VkAllocationCallbacks* pAllocator)
 {
+    {
+    vkb_fb_rp_gone(device, renderPass);
     vkb_wire_vkDestroyRenderPass(device, renderPass, pAllocator);
+    }
 }
 
 static VKAPI_ATTR void VKAPI_CALL vkb_ep_vkDestroySampler(VkDevice device, VkSampler sampler, const VkAllocationCallbacks* pAllocator)
 {
     vkb_wire_vkDestroySampler(device, sampler, pAllocator);
-    vkb_fb_rp_gone(device, renderPass);
 }
 
 static VKAPI_ATTR void VKAPI_CALL vkb_ep_vkDestroySamplerYcbcrConversion(VkDevice device, VkSamplerYcbcrConversion ycbcrConversion, const VkAllocationCallbacks* pAllocator)
