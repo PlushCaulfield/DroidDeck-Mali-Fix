@@ -497,7 +497,7 @@ static uint32_t heap_free_cap_mb(uint32_t cap_mb, uint64_t free_mb)
 static uint32_t heap_follow_free(uint32_t cap, vkb_srv_proc *proc)
 {
     const char *e = vkb_srv_env("VKBRIDGE_HEAP_FOLLOW_FREE");
-    int follow = !(e && !strcmp(e, "0"));
+    int follow = (e && !strcmp(e, "1"));
     uint32_t had = proc ? __atomic_load_n(&proc->heap_free_mb, __ATOMIC_RELAXED) : 0;
     if (had) return follow && had - 1 < cap ? had - 1 : cap;
     uint64_t avail = vkb_memavail_kb() >> 10;
