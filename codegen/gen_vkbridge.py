@@ -85,7 +85,7 @@ LOCAL_COMMANDS_PREFIX = ('vkCreateDebugUtilsMessengerEXT', 'vkDestroyDebugUtilsM
 # Commands whose client entry point is hand-written (the generated wire stub may still be used).
 CLIENT_CUSTOM = {
     'vkAllocateDescriptorSets', 'vkUpdateDescriptorSets', 'vkResetDescriptorPool', 'vkDestroyDescriptorPool',
-    'vkCreateDescriptorPool',
+    'vkCreateDescriptorPool', 'vkCreateFramebuffer',
     'vkCreateDescriptorSetLayout', 'vkDestroyDescriptorSetLayout',
     'vkCreateInstance', 'vkDestroyInstance', 'vkEnumerateInstanceExtensionProperties',
     'vkEnumerateInstanceLayerProperties', 'vkEnumerateInstanceVersion', 'vkGetInstanceProcAddr',
