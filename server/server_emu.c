@@ -757,7 +757,7 @@ int vkb_emu_membudget_for(const vkb_srv_table *t)
     if (!inst->dxvk && !inst->vkd3d) return 0;
     const char *v = vkb_srv_env("VKBRIDGE_EMU_MEMBUDGET");
     if (v && !strcmp(v, "1")) return 1;
-    return inst->proc && __atomic_load_n(&inst->proc->start_short, __ATOMIC_RELAXED);
+    return 0; /* budget only with VKBRIDGE_EMU_MEMBUDGET=1 */
 }
 
 uint32_t vkb_emu_detect(const vkb_dispatch *idt, VkPhysicalDevice pd, uint32_t *missing)
