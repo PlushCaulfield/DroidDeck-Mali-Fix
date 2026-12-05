@@ -31,7 +31,7 @@ static uint64_t fb_key(const VkFramebufferCreateInfo *ci)
     return h | 1;
 }
 
-VKAPI_ATTR VkResult VKAPI_CALL vkb_ep_vkCreateFramebuffer(VkDevice device, const VkFramebufferCreateInfo *pCreateInfo,
+VkResult vkb_fb_create(VkDevice device, const VkFramebufferCreateInfo *pCreateInfo,
                                                           const VkAllocationCallbacks *pAllocator, VkFramebuffer *pFramebuffer)
 {
     uint64_t k = fb_key(pCreateInfo);
